@@ -1,0 +1,26 @@
+{
+  "name": "mamafuel",
+  "version": "1.0.0",
+  "description": "MamaFuel - Affordable Home-Cooked Food Marketplace",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . --port 3000",
+    "build": "echo 'No build step required for static site'",
+    "migrate": "node -e \"import('./firebase-services.js').then(m => m.migrationService.migrateLocalStorageToFirebase())\""
+  },
+  "dependencies": {
+    "firebase": "^10.14.1"
+  },
+  "devDependencies": {
+    "serve": "^14.2.6"
+  },
+  "keywords": [
+    "food",
+    "marketplace",
+    "nairobi",
+    "home-cooked"
+  ],
+  "author": "MamaFuel Team",
+  "license": "MIT"
+}

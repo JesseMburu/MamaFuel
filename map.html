@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map - MamaFuel Vendors</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <style>
+        .vendor-marker-popup {
+            min-width: 200px;
+        }
+        .vendor-marker-popup h4 {
+            margin: 0 0 8px 0;
+            color: var(--nav);
+        }
+        .vendor-marker-popup p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+        .vendor-marker-popup a {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .map-container {
+            position: relative;
+            margin-bottom: 30px;
+            height: 500px;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-nav">
+        <div class="nav-left">
+            <span class="brand">MamaFuel</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listings.html">Browse Food</a>
+            <a href="listings.html#add-listing">Add Listing</a>
+            <a href="map.html">Map</a>
+            <a href="contact.html">Contact</a>
+            <a href="account.html" class="nav-account">Account</a>
+            <button onclick="history.back()" class="back-btn">← Back</button>
+        </nav>
+    </header>
+
+    <main style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+        <h1 style="text-align: center; color: var(--nav); margin-bottom: 10px;">📍 Find Vendors Near You</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 20px;">Click on a marker to view vendor details and menu</p>
+
+        <div class="map-controls">
+            <button class="filter-btn active" onclick="filterByLocation(event, null)">All Vendors</button>
+            <button class="filter-btn" onclick="filterByLocation(event, 'Westlands')">Westlands</button>
+            <button class="filter-btn" onclick="filterByLocation(event, 'Kilimani')">Kilimani</button>
+            <button class="filter-btn" onclick="filterByLocation(event, 'Embakasi')">Embakasi</button>
+            <button class="filter-btn" onclick="filterByLocation(event, 'Kasarani')">Kasarani</button>
+            <button class="filter-btn" onclick="filterByLocation(event, 'Rongai')">Rongai</button>
+        </div>
+
+        <div class="map-container">
+            <div id="map" style="width: 100%; height: 100%;"></div>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <h2 style="color: var(--nav); border-bottom: 3px solid var(--accent); padding-bottom: 10px;">📋 Nearby Vendors</h2>
+            <div id="vendorsList" class="meal-grid">
+                <p style="grid-column: 1 / -1; text-align: center; color: #999; padding: 20px;">Loading vendors...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background-color: var(--nav); color: white; padding: 20px; text-align: center; margin-top: 40px;">
+        <p>&copy; 2024 MamaFuel | Your neighborhood food marketplace</p>
+    </footer>
+
+    <!-- Firebase CDN -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="firebase-services.js"></script>
+
+    <script>
+
+        let listings = [];
+        const nairoobiCoords = [-1.2865, 36.8172];
+        const locationCoordinates = {
+            'Westlands': [-1.26757, 36.81190],
+            'Kilimani': [-1.28922, 36.78687],
+            'Embakasi': [-1.32006, 36.88536],
+            'Kasarani': [-1.22545, 36.89719],
+            'Rongai': [-1.39363, 36.74451],
+            'Langata': [-1.3220, 36.7775],
+            'Karen': [-1.3226, 36.7125],
+            'Umoja': [-1.2575, 36.8923],
+            'South B': [-1.3053, 36.8309],
+            'South C': [-1.3188, 36.8289],
+            'Lavington': [-1.2843, 36.7903],
+            'Kileleshwa': [-1.2838, 36.7847],
+            'Parklands': [-1.2730, 36.8222],
+            'Gigiri': [-1.2639, 36.8059],
+            'Hurlingham': [-1.2848, 36.7961],
+            'Nairobi': nairoobiCoords
+        };
+
+        let map;
+        let markers = [];
+        let selectedFilter = null;
+
+        function getCoordinatesForLocation(location) {
+            if (!location) return nairoobiCoords;
+            const normalized = location.trim();
+            const lowerLocation = normalized.toLowerCase();
+
+            const exactMatch = Object.keys(locationCoordinates).find(key => key.toLowerCase() === lowerLocation);
+            if (exactMatch) {
+                return locationCoordinates[exactMatch];
+            }
+
+            const containsMatch = Object.entries(locationCoordinates).find(
+                ([key]) => lowerLocation.includes(key.toLowerCase()) || key.toLowerCase().includes(lowerLocation)
+            );
+            if (containsMatch) {
+                return containsMatch[1];
+            }
+
+            return nairoobiCoords;
+        }
+
+        function getJitteredCoordinates(coords, seed) {
+            const hash = [...seed].reduce((acc, char) => ((acc << 5) - acc) + char.charCodeAt(0), 0);
+            const random = (n) => {
+                let x = Math.sin(hash + n) * 10000;
+                return x - Math.floor(x);
+            };
+            const offset = 0.007;
+            return [
+                coords[0] + (random(1) - 0.5) * offset,
+                coords[1] + (random(2) - 0.5) * offset
+            ];
+        }
+
+        async function initMap() {
+            map = L.map('map').setView(nairoobiCoords, 12);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                subdomains: 'abcd',
+                maxZoom: 19,
+                referrerPolicy: 'no-referrer-when-downgrade'
+            }).addTo(map);
+
+            // Load listings from Firebase
+            const result = await window.FirebaseServices.listingsService.getListings();
+            if (result.success) {
+                listings = result.listings;
+                addVendorMarkers();
+                updateVendorsList();
+            }
+        }
+
+        function getUniqueVendors() {
+            const vendors = {};
+            listings.forEach(listing => {
+                const key = `${listing.vendorName || 'Local Cook'}_${listing.location}`;
+                if (!vendors[key]) {
+                    vendors[key] = {
+                        name: listing.vendorName || 'Local Cook',
+                        location: listing.location,
+                        contact: listing.contact,
+                        meals: []
+                    };
+                }
+                vendors[key].meals.push(listing);
+            });
+            return Object.values(vendors);
+        }
+
+        function addVendorMarkers() {
+            clearMarkers();
+            const vendors = getUniqueVendors();
+
+            vendors.forEach(vendor => {
+                if (selectedFilter && vendor.location !== selectedFilter) return;
+
+                const baseCoords = getCoordinatesForLocation(vendor.location);
+                const coords = getJitteredCoordinates(baseCoords, `${vendor.name}-${vendor.contact}`);
+                const availableCount = vendor.meals.filter(m => m.available).length;
+
+                const marker = L.marker(coords, { title: vendor.name }).addTo(map);
+                const popupContent = `
+                    <div class="vendor-marker-popup">
+                        <h4>🍳 ${vendor.name}</h4>
+                        <p><strong>Location:</strong> ${vendor.location}</p>
+                        <p><strong>Available Meals:</strong> ${availableCount}/${vendor.meals.length}</p>
+                        <p><strong>Phone:</strong> <a href="tel:${vendor.contact}" style="color: var(--accent); text-decoration: none;">${vendor.contact}</a></p>
+                        <a href="https://wa.me/254${vendor.contact.slice(-9)}?text=Hi%20I%20am%20interested%20in%20your%20food" target="_blank">📱 WhatsApp</a>
+                        <a href="vendor-profile.html?vendor=${vendor.contact}&name=${encodeURIComponent(vendor.name)}" style="background-color: var(--nav); color: white; text-decoration: none; margin-left: 5px; border-radius: 4px; padding: 6px 12px; display: inline-block; font-size: 0.85rem; font-weight: 600;">👀 View Menu</a>
+                    </div>
+                `;
+                marker.bindPopup(popupContent);
+                markers.push(marker);
+            });
+
+            if (markers.length) {
+                const group = L.featureGroup(markers);
+                map.fitBounds(group.getBounds().pad(0.25));
+            }
+        }
+
+        function clearMarkers() {
+            markers.forEach(m => map.removeLayer(m));
+            markers = [];
+        }
+
+        function filterByLocation(event, location) {
+            selectedFilter = location;
+
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            addVendorMarkers();
+            updateVendorsList();
+        }
+
+        function updateVendorsList() {
+            const vendors = getUniqueVendors().filter(v => !selectedFilter || v.location === selectedFilter);
+            const vendorsList = document.getElementById('vendorsList');
+
+            if (vendors.length === 0) {
+                vendorsList.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: #999; padding: 20px;">No vendors found in this area</p>';
+                return;
+            }
+
+            vendorsList.innerHTML = '';
+            vendors.forEach(vendor => {
+                const availableCount = vendor.meals.filter(m => m.available).length;
+                const card = document.createElement('div');
+                card.style.cssText = 'background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.3s;';
+                card.onmouseover = () => card.style.transform = 'translateY(-4px)';
+                card.onmouseout = () => card.style.transform = 'translateY(0)';
+
+                card.innerHTML = `
+                    <h3 style="color: var(--nav); margin-top: 0;">🍳 ${vendor.name}</h3>
+                    <p><strong>📍 Location:</strong> ${vendor.location}</p>
+                    <p><strong>🍽️ Meals Available:</strong> ${availableCount}/${vendor.meals.length}</p>
+                    <p><strong>📞 Contact:</strong> <a href="tel:${vendor.contact}" style="color: var(--accent); text-decoration: none;">${vendor.contact}</a></p>
+                    <div style="margin-top: 12px;">
+                        <a href="https://wa.me/254${vendor.contact.slice(-9)}?text=Hi%20I%20am%20interested%20in%20your%20food" target="_blank" class="whatsapp-btn" style="margin-right: 8px; display: inline-block;">📱 WhatsApp</a>
+                        <a href="vendor-profile.html?vendor=${vendor.contact}&name=${encodeURIComponent(vendor.name)}" style="background-color: var(--nav); color: white; text-decoration: none; padding: 10px 16px; border-radius: 999px; display: inline-block; font-weight: 600; transition: all 0.3s;">👀 View Menu</a>
+                    </div>
+                `;
+                vendorsList.appendChild(card);
+            });
+        }
+
+        initMap();
+
+        // Initialize auth state listener
+        window.FirebaseServices.authService.onAuthStateChange((user) => {
+            // Update navigation
+            const accountLink = document.querySelector('.nav-account');
+            if (accountLink) {
+                if (user) {
+                    accountLink.textContent = `👤 ${user.displayName || user.email}`;
+                    accountLink.href = 'account.html';
+                } else {
+                    accountLink.textContent = 'Account';
+                    accountLink.href = 'account.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

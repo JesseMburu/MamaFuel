@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MamaFuel - Find Affordable Home-Cooked Food Near You</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="notificationBanner" class="notification-banner">
+        <span class="notification-icon">🔔</span>
+        <span class="notification-text">New meals near you! Check out the latest listings in your area.</span>
+        <button class="notification-close" onclick="this.parentElement.style.display='none';">✕</button>
+    </div>
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <span class="brand">MamaFuel</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listings.html">Browse Food</a>
+            <a href="listings.html#add-listing">Add Listing</a>
+            <a href="map.html">Map</a>
+            <a href="contact.html">Contact</a>
+            <a href="account.html" class="nav-account">Account</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-copy">
+                <span class="eyebrow">Affordable Home Food in Nairobi</span>
+                <h1>Find Affordable Home-Cooked Food Near You</h1>
+                <p>Support local cooks. Eat well. Spend less.</p>
+                <div class="search-box">
+                    <input id="homeSearchInput" type="text" placeholder="Search by food or location…">
+                    <button id="homeSearchButton" class="btn">Search</button>
+                </div>
+            </div>
+            <div class="hero-image"></div>
+        </section>
+
+        <section class="locations-section">
+            <div class="section-header">
+                <h2>Browse by Location</h2>
+            </div>
+            <div class="location-buttons">
+                <a href="listings.html?location=Kilimani">Kilimani</a>
+                <a href="listings.html?location=Westlands">Westlands</a>
+                <a href="listings.html?location=Embakasi">Embakasi</a>
+                <a href="listings.html?location=Kasarani">Kasarani</a>
+                <a href="listings.html?location=Rongai">Rongai</a>
+            </div>
+        </section>
+
+        <section class="top-meals-section">
+            <div class="section-header">
+                <h2>Top Meals Today</h2>
+                <span class="top-meals-badge">Verified</span>
+            </div>
+            <div class="meal-grid">
+                <article class="meal-card">
+                    <div class="meal-image meal-img-1"></div>
+                    <h3>Rice & Chicken</h3>
+                    <span class="badge verified">Verified</span>
+                    <p class="meal-price">KSh 150</p>
+                    <p class="meal-location">Kilimani</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.2</p>
+                    <a href="tel:0723456789" class="call-btn">Call Now</a>
+                </article>
+                <article class="meal-card">
+                    <div class="meal-image meal-img-2"></div>
+                    <h3>Chapati & Beans</h3>
+                    <span class="badge verified">Verified</span>
+                    <p class="meal-price">KSh 80</p>
+                    <p class="meal-location">Embakasi</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.0</p>
+                    <a href="tel:0734567890" class="call-btn">Call Now</a>
+                </article>
+                <article class="meal-card">
+                    <div class="meal-image meal-img-3"></div>
+                    <h3>Ugali & Sukuma</h3>
+                    <span class="badge verified">Verified</span>
+                    <p class="meal-price">KSh 100</p>
+                    <p class="meal-location">Westlands</p>
+                    <p class="rating">⭐⭐⭐⭐⭐ 4.8</p>
+                    <a href="tel:0712345678" class="call-btn">Call Now</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <div class="section-header">
+                <h2>Today’s Affordable Meals</h2>
+            </div>
+            <div class="meal-grid">
+                <article class="meal-card">
+                    <div class="meal-image meal-img-4"></div>
+                    <h3>Githeri</h3>
+                    <span class="badge verified">Verified</span>
+                    <p class="meal-price">KSh 70</p>
+                    <p class="meal-location">Kasarani</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.1</p>
+                    <a href="tel:0745678901" class="call-btn">Call Now</a>
+                </article>
+                <article class="meal-card">
+                    <div class="meal-image meal-img-5"></div>
+                    <h3>Mandazi & Tea</h3>
+                    <span class="badge verified">Verified</span>
+                    <p class="meal-price">KSh 50</p>
+                    <p class="meal-location">Rongai</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.3</p>
+                    <a href="tel:0756789012" class="call-btn">Call Now</a>
+                </article>
+                <article class="meal-card">
+                    <div class="meal-image meal-img-6"></div>
+                    <h3>Matoke & Beef</h3>
+                    <span class="badge verified">Verified</span>
+                    <p class="meal-price">KSh 120</p>
+                    <p class="meal-location">Kilimani</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.5</p>
+                    <a href="tel:0767890123" class="call-btn">Call Now</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="benefits-section">
+            <div class="benefit-card">
+                <span class="benefit-icon">💸</span>
+                <h3>Affordable</h3>
+                <p>Save money on daily meals.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">🏠</span>
+                <h3>Local</h3>
+                <p>Support home cooks in your neighborhood.</p>
+            </div>
+            <div class="benefit-card">
+                <span class="benefit-icon">⚡</span>
+                <h3>Convenient</h3>
+                <p>Find food near you fast.</p>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="cta-copy">
+                <h2>Are you a home cook?</h2>
+                <p>Share your meals and reach customers looking for local, affordable food.</p>
+            </div>
+            <a href="listings.html#add-listing" class="btn cta-btn">Post Your Food Listing</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-column">
+            <h4>About</h4>
+            <p>MamaFuel connects you to affordable home-cooked meals across Nairobi.</p>
+        </div>
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <p>Email: info@mamafuel.com</p>
+            <p>Phone: 0712345678</p>
+        </div>
+        <div class="footer-column">
+            <h4>Follow</h4>
+            <p>Instagram: @MamaFuelKE</p>
+        </div>
+    </footer>
+
+    <!-- Firebase CDN -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="firebase-services.js"></script>
+
+    <script>
+
+        const homeSearchInput = document.getElementById('homeSearchInput');
+        const homeSearchButton = document.getElementById('homeSearchButton');
+
+        homeSearchButton.addEventListener('click', () => {
+            const searchValue = homeSearchInput.value.trim();
+            const url = searchValue
+                ? `listings.html?search=${encodeURIComponent(searchValue)}`
+                : 'listings.html';
+            window.location.href = url;
+        });
+
+        homeSearchInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                homeSearchButton.click();
+            }
+        });
+
+        // Initialize auth state listener
+        window.FirebaseServices.authService.onAuthStateChange((user) => {
+            const accountLink = document.querySelector('.nav-account');
+            if (accountLink) {
+                if (user) {
+                    accountLink.textContent = `👤 ${user.displayName || user.email}`;
+                    accountLink.href = 'account.html';
+                } else {
+                    accountLink.textContent = 'Account';
+                    accountLink.href = 'account.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

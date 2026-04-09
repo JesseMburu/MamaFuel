@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Profile - MamaFuel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="nav-left">
+            <span class="brand">MamaFuel</span>
+        </div>
+        <nav class="nav-links">
+            <button onclick="history.back()" class="back-btn">← Back</button>
+            <a href="index.html">Home</a>
+            <a href="listings.html">Browse Food</a>
+            <a href="listings.html#add-listing">Add Listing</a>
+            <a href="map.html">Map</a>
+            <a href="contact.html">Contact</a>
+            <a href="account.html" class="nav-account">Account</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+        <div class="vendor-header">
+            <h1 id="vendorName">Local Cook</h1>
+            <p id="vendorLocation">Nairobi, Kenya</p>
+            <p id="vendorPhone" style="margin-top: 10px; font-size: 1.1rem;"></p>
+        </div>
+
+        <div class="vendor-stats">
+            <div class="stat-box">
+                <div class="value">⭐4.5</div>
+                <div class="label">Average Rating</div>
+            </div>
+            <div class="stat-box">
+                <div class="value" id="mealsCount">0</div>
+                <div class="label">Total Meals</div>
+            </div>
+            <div class="stat-box">
+                <div class="value" id="reviewsCount">0</div>
+                <div class="label">Customer Reviews</div>
+            </div>
+            <div class="stat-box">
+                <div class="value" id="yearsCount">1</div>
+                <div class="label">Experience (Years)</div>
+            </div>
+        </div>
+
+        <div class="vendor-menu">
+            <h2>🍽️ Menu</h2>
+            <div id="vendorMenuGrid" class="meal-grid">
+                <p style="grid-column: 1 / -1; text-align: center; color: #999; padding: 20px;">Loading menu...</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; background: #f9f9f9; padding: 20px; border-radius: 12px;">
+            <h2 style="color: var(--nav); margin-top: 0;">📞 Get in Touch</h2>
+            <p style="margin: 10px 0;"><strong>Phone:</strong> <a href="tel:" id="vendorPhoneLink" style="color: var(--accent);">-</a></p>
+            <p style="margin: 10px 0;"><strong>Orders via WhatsApp:</strong></p>
+            <a href="#" id="whatsappLink" target="_blank" class="whatsapp-btn">👉 Chat on WhatsApp</a>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <h2 style="color: var(--nav); border-bottom: 3px solid var(--accent); padding-bottom: 10px;">⭐ Customer Reviews</h2>
+            <div id="vendorReviews" style="margin-top: 20px;">
+                <p style="text-align: center; color: #999; padding: 20px;">No reviews yet</p>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background-color: var(--nav); color: white; padding: 20px; text-align: center; margin-top: 40px;">
+        <p>&copy; 2024 MamaFuel | Your neighborhood food marketplace</p>
+    </footer>
+
+    <!-- Firebase CDN -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="firebase-services.js"></script>
+
+    <script>
+
+        let listings = [];
+
+        function getQueryParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name) || '';
+        }
+
+        async function loadVendorProfile() {
+            const vendorName = getQueryParam('name');
+            const vendorPhone = getQueryParam('vendor');
+
+            if (!vendorName && !vendorPhone) return;
+
+            // Load listings from Firebase
+            const result = await window.FirebaseServices.listingsService.getListings();
+            if (result.success) {
+                listings = result.listings;
+            }
+
+            // Get vendor's listings
+            const vendorListings = listings.filter(
+                l => l.vendorName === decodeURIComponent(vendorName) || l.contact.includes(vendorPhone)
+            );
+
+            // Update header
+            document.getElementById('vendorName').textContent = decodeURIComponent(vendorName) || 'Local Cook';
+            document.getElementById('vendorPhone').innerHTML = `📞 <a href="tel:${vendorPhone}" style="color: white; text-decoration: none; font-weight: 600;">${vendorPhone}</a>`;
+            document.getElementById('vendorPhoneLink').href = `tel:${vendorPhone}`;
+            document.getElementById('vendorPhoneLink').textContent = vendorPhone;
+            document.getElementById('whatsappLink').href = `https://wa.me/254${vendorPhone.slice(-9)}?text=Hi%20I%20am%20interested%20in%20your%20food`;
+
+            // Update stats
+            document.getElementById('mealsCount').textContent = vendorListings.length;
+            document.getElementById('reviewsCount').textContent = Math.max(1, vendorListings.length * 2);
+
+            // Load menu
+            const menuGrid = document.getElementById('vendorMenuGrid');
+            if (vendorListings.length > 0) {
+                menuGrid.innerHTML = '';
+                vendorListings.forEach(listing => {
+                    const availBadge = listing.available 
+                        ? '<div class="availability-badge available">🟢 Available</div>' 
+                        : '<div class="availability-badge sold-out">🔴 Sold Out</div>';
+
+                    const card = document.createElement('article');
+                    card.className = 'listing-card';
+                    card.innerHTML = `
+                        <div class="listing-image ${listing.imageClass || 'listing-img-1'}"></div>
+                        ${availBadge}
+                        <div class="listing-copy">
+                            <h3>${listing.emoji || '🍛'} ${listing.dish}</h3>
+                            <p><strong>Price:</strong> ${listing.price}</p>
+                            <p><strong>Location:</strong> ${listing.location}</p>
+                            <p class="rating">⭐⭐⭐⭐☆ 4.2</p>
+                            ${listing.notes ? `<p>${listing.notes}</p>` : ''}
+                            <a href="tel:${listing.contact}" class="call-btn">Call Now</a>
+                            <a href="https://wa.me/254${listing.contact.slice(-9)}?text=Hi%20I%20want%20to%20order%20${encodeURIComponent(listing.dish)}" target="_blank" class="whatsapp-btn">📱 Order via WhatsApp</a>
+                        </div>
+                    `;
+                    menuGrid.appendChild(card);
+                });
+            }
+
+            // Load sample reviews
+            const reviewsDiv = document.getElementById('vendorReviews');
+            const reviews = [
+                { name: 'Jane Mwangi', rating: 5, text: 'Amazing food! Fresh and delicious. Delivery was on time.' },
+                { name: 'John Kipchoge', rating: 4, text: 'Great portion sizes and affordable. Will definitely order again.' },
+                { name: 'Mary Rotich', rating: 5, text: 'The best homemade meals in town! Highly recommended.' }
+            ];
+
+            if (reviews.length > 0) {
+                reviewsDiv.innerHTML = '';
+                reviews.forEach(review => {
+                    const stars = '⭐'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                    const reviewItem = document.createElement('div');
+                    reviewItem.className = 'review-item';
+                    reviewItem.innerHTML = `
+                        <h4>${review.name}</h4>
+                        <p>${stars} ${review.rating}/5</p>
+                        <p>${review.text}</p>
+                    `;
+                    reviewsDiv.appendChild(reviewItem);
+                });
+            }
+        }
+
+        loadVendorProfile();
+
+        // Initialize auth state listener
+        window.FirebaseServices.authService.onAuthStateChange((user) => {
+            // Update navigation
+            const accountLink = document.querySelector('.nav-account');
+            if (accountLink) {
+                if (user) {
+                    accountLink.textContent = `👤 ${user.displayName || user.email}`;
+                    accountLink.href = 'account.html';
+                } else {
+                    accountLink.textContent = 'Account';
+                    accountLink.href = 'account.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Listings - MamaFuel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="nav-left">
+            <span class="brand">MamaFuel</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listings.html">Browse Food</a>
+            <a href="listings.html#add-listing">Add Listing</a>
+            <a href="map.html">Map</a>
+            <a href="contact.html">Contact</a>
+            <a href="account.html" class="nav-account">Account</a>
+            <button onclick="history.back()" class="back-btn">← Back</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="search">
+            <h2>Search Food Listings</h2>
+            <input type="text" id="searchInput" placeholder="Search by food or location...">
+        </section>
+
+        <section id="listings" class="listing-grid">
+            <article class="listing-card" data-location="Westlands" data-query="ugali sukuma westlands">
+                <div class="listing-image listing-img-1"></div>
+                <div class="availability-badge available">🟢 Available</div>
+                <div class="listing-copy">
+                    <div class="card-header">
+                        <h3>🍛 Ugali + Sukuma</h3>
+                        <button class="favorite-btn" onclick="toggleFavorite(this)">🤍</button>
+                    </div>
+                    <span class="badge verified">Verified</span>
+                    <p><strong>Price:</strong> KSh 100</p>
+                    <p><strong>Location:</strong> Westlands</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.2</p>
+                    <p><strong>Contact:</strong> <a href="tel:0712345678">0712345678</a></p>
+                    <a href="tel:0712345678" class="call-btn">Call Now</a>
+                    <a href="https://wa.me/254712345678?text=Hi%2C%20I%20want%20to%20order%20Ugali%20%26%20Sukuma" target="_blank" class="whatsapp-btn">📱 Order via WhatsApp</a>
+                    <a href="vendor-profile.html?vendor=0712345678" class="profile-link">View Vendor Profile</a>
+                </div>
+            </article>            <article class="listing-card" data-location="Kilimani" data-query="rice chicken kilimani">
+                <div class="listing-image listing-img-2"></div>
+                <div class="listing-copy">
+                    <div class="card-header">
+                        <h3>🍗 Rice + Chicken</h3>
+                        <span class="badge verified">Verified</span>
+                    </div>
+                    <p><strong>Price:</strong> KSh 150</p>
+                    <p><strong>Location:</strong> Kilimani</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.0</p>
+                    <p><strong>Contact:</strong> <a href="tel:0723456789">0723456789</a></p>
+                    <a href="tel:0723456789" class="call-btn">Call Now</a>
+                </div>
+            </article>
+            <article class="listing-card" data-location="Embakasi" data-query="chapati beans embakasi">
+                <div class="listing-image listing-img-3"></div>
+                <div class="listing-copy">
+                    <div class="card-header">
+                        <h3>🥙 Chapati + Beans</h3>
+                        <span class="badge verified">Verified</span>
+                    </div>
+                    <p><strong>Price:</strong> KSh 80</p>
+                    <p><strong>Location:</strong> Embakasi</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.0</p>
+                    <p><strong>Contact:</strong> <a href="tel:0734567890">0734567890</a></p>
+                    <a href="tel:0734567890" class="call-btn">Call Now</a>
+                </div>
+            </article>
+            <article class="listing-card" data-location="Kasarani" data-query="githeri kasarani">
+                <div class="listing-image listing-img-4"></div>
+                <div class="listing-copy">
+                    <div class="card-header">
+                        <h3>🍲 Githeri</h3>
+                        <span class="badge verified">Verified</span>
+                    </div>
+                    <p><strong>Price:</strong> KSh 70</p>
+                    <p><strong>Location:</strong> Kasarani</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.1</p>
+                    <p><strong>Contact:</strong> <a href="tel:0745678901">0745678901</a></p>
+                    <a href="tel:0745678901" class="call-btn">Call Now</a>
+                </div>
+            </article>
+            <article class="listing-card" data-location="Westlands" data-query="mandazi tea westlands">
+                <div class="listing-image listing-img-5"></div>
+                <div class="listing-copy">
+                    <div class="card-header">
+                        <h3>🍞 Mandazi + Tea</h3>
+                        <span class="badge verified">Verified</span>
+                    </div>
+                    <p><strong>Price:</strong> KSh 50</p>
+                    <p><strong>Location:</strong> Westlands</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.3</p>
+                    <p><strong>Contact:</strong> <a href="tel:0756789012">0756789012</a></p>
+                    <a href="tel:0756789012" class="call-btn">Call Now</a>
+                </div>
+            </article>
+            <article class="listing-card" data-location="Kilimani" data-query="matoke beef kilimani">
+                <div class="listing-image listing-img-6"></div>
+                <div class="listing-copy">
+                    <div class="card-header">
+                        <h3>🥘 Matoke + Beef</h3>
+                        <span class="badge verified">Verified</span>
+                    </div>
+                    <p><strong>Price:</strong> KSh 120</p>
+                    <p><strong>Location:</strong> Kilimani</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.5</p>
+                    <p><strong>Contact:</strong> <a href="tel:0767890123">0767890123</a></p>
+                    <a href="tel:0767890123" class="call-btn">Call Now</a>
+                </div>
+            </article>
+        </section>
+
+        <section id="add-listing" class="add-listing-section">
+            <div class="section-header">
+                <h2>Add a Food Listing</h2>
+            </div>
+            <form id="addListingForm" class="add-listing-form">
+                <input type="text" id="dishName" placeholder="Dish Name" required>
+                <input type="text" id="price" placeholder="Price (e.g. KSh 120)" required>
+                <input type="text" id="location" placeholder="Location" required>
+                <input type="tel" id="contactNumber" placeholder="Contact Phone" required>
+                <input type="text" id="vendorName" placeholder="Your Name" required>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="deliveryAvailable">
+                    <span>Offer Delivery</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="availableNow" checked>
+                    <span>Available Now</span>
+                </label>
+                <textarea id="listingNotes" placeholder="Additional details (optional)"></textarea>
+                <button type="submit" class="btn">Submit Listing</button>
+            </form>
+        </section>
+
+        <section id="reviews-section" class="reviews-section">
+            <div class="section-header">
+                <h2>Reviews & Ratings</h2>
+            </div>
+            <form id="reviewForm" class="review-form">
+                <input type="text" id="reviewerName" placeholder="Your Name" required>
+                <select id="reviewRating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                    <option value="4">⭐⭐⭐⭐☆ 4 Stars</option>
+                    <option value="3">⭐⭐⭐☆☆ 3 Stars</option>
+                    <option value="2">⭐⭐☆☆☆ 2 Stars</option>
+                    <option value="1">⭐☆☆☆☆ 1 Star</option>
+                </select>
+                <textarea id="reviewText" placeholder="Write your review..." required></textarea>
+                <button type="submit" class="btn">Submit Review</button>
+            </form>
+            <div id="reviewsList" class="reviews-list">
+                <div class="review-item">
+                    <h4>Amazing Food!</h4>
+                    <p>⭐⭐⭐⭐⭐ by John K.</p>
+                    <p>The rice and chicken was perfectly cooked and very affordable. Highly recommend!</p>
+                </div>
+                <div class="review-item">
+                    <h4>Great Value</h4>
+                    <p>⭐⭐⭐⭐☆ by Sarah M.</p>
+                    <p>Good quality food at reasonable prices. Fast service too!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="delivery-section" class="delivery-section">
+            <div class="section-header">
+                <h2>🛵 Delivery Options</h2>
+            </div>
+            <div class="delivery-info">
+                <p>We partner with local riders for fast, affordable delivery across Nairobi.</p>
+                <div class="delivery-options">
+                    <div class="delivery-card">
+                        <h3>Standard Delivery</h3>
+                        <p class="delivery-time">30-45 min</p>
+                        <p class="delivery-price">KSh 50</p>
+                    </div>
+                    <div class="delivery-card">
+                        <h3>Express Delivery</h3>
+                        <p class="delivery-time">15-25 min</p>
+                        <p class="delivery-price">KSh 100</p>
+                    </div>
+                    <div class="delivery-card">
+                        <h3>Pickup</h3>
+                        <p class="delivery-time">Ready now</p>
+                        <p class="delivery-price">FREE</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="payments-section" class="payments-section">
+            <div class="section-header">
+                <h2>💳 Payment Methods</h2>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <span class="payment-icon">📱</span>
+                    <h3>M-Pesa</h3>
+                    <p>Pay securely via M-Pesa</p>
+                </div>
+                <div class="payment-method">
+                    <span class="payment-icon">💰</span>
+                    <h3>Cash on Delivery</h3>
+                    <p>Pay when food arrives</p>
+                </div>
+                <div class="payment-method">
+                    <span class="payment-icon">📞</span>
+                    <h3>Call & Arrange</h3>
+                    <p>Contact vendor directly</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MamaFuel. Connecting you to affordable home food.</p>
+    </footer>
+
+    <!-- Firebase CDN -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="firebase-services.js"></script>
+
+    <script>
+
+        const searchInput = document.getElementById('searchInput');
+        const listingGrid = document.getElementById('listings');
+        let storedListings = [];
+        let currentUser = null;
+
+        function getQueryParam(name) {
+            const params = new URLSearchParams(window.location.search);
+            return params.get(name) || '';
+        }
+
+        function toggleFavorite(btn) {
+            btn.classList.toggle('favorited');
+            const isFavorited = btn.classList.contains('favorited');
+            btn.textContent = isFavorited ? '❤️' : '🤍';
+            
+            const listingId = btn.closest('.listing-card').dataset.id;
+            if (isFavorited && !favorites.includes(listingId)) {
+                favorites.push(listingId);
+            } else if (!isFavorited) {
+                favorites.splice(favorites.indexOf(listingId), 1);
+            }
+            localStorage.setItem('mamafuelFavorites', JSON.stringify(favorites));
+        }
+
+        function applySearch(filter) {
+            const query = filter.toLowerCase();
+            const cards = document.querySelectorAll('.listing-card');
+            cards.forEach(card => {
+                const text = (card.dataset.query || '') + ' ' + (card.dataset.location || '');
+                card.style.display = text.includes(query) ? 'grid' : 'none';
+            });
+        }
+
+        function randomImageClass() {
+            const classes = ['listing-img-1', 'listing-img-2', 'listing-img-3', 'listing-img-4', 'listing-img-5', 'listing-img-6'];
+            return classes[Math.floor(Math.random() * classes.length)];
+        }
+
+        function addListingCard(listingData) {
+            const card = document.createElement('article');
+            card.className = 'listing-card';
+            card.dataset.location = listingData.location;
+            card.dataset.listingId = listingData.id;
+            const queryText = `${listingData.dish} ${listingData.location} ${listingData.notes || ''}`.toLowerCase();
+            card.dataset.query = queryText;
+
+            const whatsappText = encodeURIComponent(`Hi, I want to order ${listingData.dish}`);
+            const availBadge = listingData.available ? '<div class="availability-badge available">🟢 Available</div>' : '<div class="availability-badge sold-out">🔴 Sold Out</div>';
+
+            card.innerHTML = `
+                <div class="listing-image ${listingData.imageClass || randomImageClass()}"></div>
+                ${availBadge}
+                <div class="listing-copy">
+                    <div class="card-header">
+                        <h3>${listingData.emoji || '🍛'} ${listingData.dish}</h3>
+                        <button class="favorite-btn" onclick="toggleFavorite(this)">🤍</button>
+                    </div>
+                    <span class="badge verified">Verified</span>
+                    <p><strong>Price:</strong> ${listingData.price}</p>
+                    <p><strong>Location:</strong> ${listingData.location}</p>
+                    <p class="rating">⭐⭐⭐⭐☆ 4.2</p>
+                    <p><strong>Vendor:</strong> ${listingData.vendorName || 'Local Cook'}</p>
+                    <p><strong>Contact:</strong> <a href="tel:${listingData.contact}">${listingData.contact}</a></p>
+                    ${listingData.notes ? `<p>${listingData.notes}</p>` : ''}
+                    <a href="tel:${listingData.contact}" class="call-btn">Call Now</a>
+                    <a href="https://wa.me/254${listingData.contact.slice(-9)}?text=${whatsappText}" target="_blank" class="whatsapp-btn">📱 Order via WhatsApp</a>
+                    <a href="vendor-profile.html?vendor=${listingData.contact}&name=${encodeURIComponent(listingData.vendorName || 'Cook')}" class="profile-link">View Vendor Profile</a>
+                </div>
+            `;
+
+            listingGrid.appendChild(card);
+            return card;
+        }
+
+        async function toggleFavorite(btn) {
+            if (!currentUser) {
+                alert('Please log in to add favorites.');
+                window.location.href = 'account.html';
+                return;
+            }
+
+            const card = btn.closest('.listing-card');
+            const listingId = card.dataset.listingId;
+
+            const isFavorited = btn.textContent === '❤️';
+            if (isFavorited) {
+                // Remove from favorites
+                const result = await window.FirebaseServices.favoritesService.removeFavorite(currentUser.uid, listingId);
+                if (result.success) {
+                    btn.textContent = '🤍';
+                    btn.classList.remove('favorited');
+                }
+            } else {
+                // Add to favorites
+                const result = await window.FirebaseServices.favoritesService.addFavorite(currentUser.uid, listingId);
+                if (result.success) {
+                    btn.textContent = '❤️';
+                    btn.classList.add('favorited');
+                }
+            }
+        }
+
+        async function loadUserListings() {
+            const result = await window.FirebaseServices.listingsService.getListings();
+            if (result.success) {
+                storedListings = result.listings;
+                // Clear existing listings
+                const existingCards = listingGrid.querySelectorAll('.listing-card:not(.template)');
+                existingCards.forEach(card => card.remove());
+
+                storedListings.forEach(listing => addListingCard(listing));
+            }
+        }
+
+        async function saveListing(data) {
+            const result = await window.FirebaseServices.listingsService.addListing({
+                ...data,
+                userId: currentUser ? currentUser.uid : null
+            });
+            if (result.success) {
+                data.id = result.id;
+                storedListings.push(data);
+            }
+            return result;
+        }
+
+        function handleSearchInput() {
+            applySearch(searchInput.value);
+        }
+
+        searchInput.addEventListener('input', handleSearchInput);
+
+        const initialSearch = getQueryParam('search');
+        if (initialSearch) {
+            searchInput.value = initialSearch;
+            applySearch(initialSearch);
+        }
+
+        document.getElementById('addListingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!currentUser) {
+                alert('Please log in to add a listing.');
+                window.location.href = 'account.html';
+                return;
+            }
+
+            const dish = document.getElementById('dishName').value.trim();
+            const price = document.getElementById('price').value.trim();
+            const location = document.getElementById('location').value.trim();
+            const contact = document.getElementById('contactNumber').value.trim();
+            const vendorName = document.getElementById('vendorName').value.trim();
+            const notes = document.getElementById('listingNotes').value.trim();
+            const delivery = document.getElementById('deliveryAvailable').checked;
+            const available = document.getElementById('availableNow').checked;
+            const emojiMap = {
+                'ugali': '🍛',
+                'rice': '🍗',
+                'chapati': '🥙',
+                'githeri': '🍲',
+                'mandazi': '🍞',
+                'matoke': '🥘'
+            };
+            const lowerDish = dish.toLowerCase();
+            const emoji = Object.keys(emojiMap).find(key => lowerDish.includes(key)) ? emojiMap[Object.keys(emojiMap).find(key => lowerDish.includes(key))] : '🍛';
+
+            const newListing = {
+                dish,
+                price,
+                location,
+                contact,
+                vendorName: vendorName || currentUser.displayName,
+                notes,
+                emoji,
+                delivery,
+                available,
+                imageClass: randomImageClass()
+            };
+
+            const result = await saveListing(newListing);
+            if (result.success) {
+                addListingCard(newListing);
+                alert('Thanks! Your listing was submitted and is now visible.');
+                this.reset();
+                document.getElementById('availableNow').checked = true;
+                handleSearchInput();
+            } else {
+                alert('Error adding listing: ' + result.error);
+            }
+        });
+
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reviewerName').value.trim();
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value.trim();
+            
+            const ratingStars = ['', '⭐☆☆☆☆', '⭐⭐☆☆☆', '⭐⭐⭐☆☆', '⭐⭐⭐⭐☆', '⭐⭐⭐⭐⭐'][rating];
+            
+            const reviewsList = document.getElementById('reviewsList');
+            const reviewItem = document.createElement('div');
+            reviewItem.className = 'review-item';
+            reviewItem.innerHTML = `
+                <h4>${text.substring(0, 30)}...</h4>
+                <p>${ratingStars} by ${name}</p>
+                <p>${text}</p>
+            `;
+            reviewsList.insertBefore(reviewItem, reviewsList.firstChild);
+            
+            alert('Thank you for your review!');
+            this.reset();
+        });
+
+        loadUserListings();
+
+        // Initialize auth state listener
+        window.FirebaseServices.authService.onAuthStateChange(async (user) => {
+            currentUser = user;
+
+            // Update navigation
+            const accountLink = document.querySelector('.nav-account');
+            if (accountLink) {
+                if (user) {
+                    accountLink.textContent = `👤 ${user.displayName || user.email}`;
+                    accountLink.href = 'account.html';
+                } else {
+                    accountLink.textContent = 'Account';
+                    accountLink.href = 'account.html';
+                }
+            }
+
+            // Update favorite buttons
+            if (user) {
+                const favoriteBtns = document.querySelectorAll('.favorite-btn');
+                for (const btn of favoriteBtns) {
+                    const card = btn.closest('.listing-card');
+                    const listingId = card.dataset.listingId;
+                    if (listingId) {
+                        const favResult = await window.FirebaseServices.favoritesService.isFavorited(user.uid, listingId);
+                        if (favResult.success && favResult.isFavorited) {
+                            btn.textContent = '❤️';
+                            btn.classList.add('favorited');
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
