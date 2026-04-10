@@ -8,14 +8,14 @@ if (process.env.NODE_ENV === 'development') {
 
 // Firebase configuration - UPDATE WITH YOUR FIREBASE CONFIG
 const firebaseConfig = {
-  apiKey: "AIzaSyAAm8YsDANufpesjeKfOwo-aX13M40QIaM",
-  authDomain: "mamafuel-jesse.firebaseapp.com",
-  databaseURL: "https://mamafuel-jesse-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "mamafuel-jesse",
-  storageBucket: "mamafuel-jesse.firebasestorage.app",
-  messagingSenderId: "932912277728",
-  appId: "1:932912277728:web:b4f6e29d637bf5523c4885",
-  measurementId: "G-RZ2TY5HPPS"
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "",
+  measurementId: ""
 };
 
 // Initialize Firebase (will be loaded via CDN in HTML)
